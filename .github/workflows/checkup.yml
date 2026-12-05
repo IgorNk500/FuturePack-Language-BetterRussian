@@ -3,7 +3,7 @@
 name: Checkup
 
 # Run name
-run-name: Checkup for ${{ github.event.inputs.original }} as original and ${{ github.event.inputs.custom }} as custom
+run-name: Checkup for ${{ github.event.inputs.original }} language as original and ${{ github.event.inputs.custom }} language as custom
 
 on:
   workflow_dispatch:

@@ -27,10 +27,12 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup Python
-        uses: actions/setup-python@v3
+        uses: actions/setup-python@v6.3.0
+        with:
+          python-version: "3.14"
 
       - name: Run checkup
         run: python checkup.py -y -e ${{ github.event.inputs.encoding }} ${{ github.event.inputs.original }} ${{ github.event.inputs.custom }}

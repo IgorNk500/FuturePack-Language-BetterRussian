@@ -2,6 +2,9 @@
 
 name: Checkup
 
+# Run name
+run-name: Checkup for ${{ github.event.inputs.original }} as original and ${{ github.event.inputs.custom }} as custom
+
 on:
   workflow_dispatch:
     inputs:

@@ -168,7 +168,7 @@ def _selector(variants: list[str], inp_text: str = "Select a variant") -> str:
 if __name__ == "__main__":
     import argparse
 
-    parser = argparse.ArgumentParser(description="checks localization files for omissions")
+    parser = argparse.ArgumentParser(description="Checks localization files for omissions")
     parser.add_argument("original", type=str, help="original language name")
     parser.add_argument("custom", type=str, help="custom language name")
 

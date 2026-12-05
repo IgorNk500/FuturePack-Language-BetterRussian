@@ -29,7 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE."""
 import json, os
 __author__  = "IgorNk500"
-__version__ = "1.1.1"
+__version__ = "1.1.2"
 
 DEBUG    = bool(os.getenv("DEBUG", False))
 ENCODING =   os.getenv("ENCODING", "utf-8")
@@ -93,7 +93,7 @@ def checkup(orig: str, custom: str):
     """:arg orig: Original language id *(file + folder)*
     :arg custom: Custom language id *(file name (wo .json) or/and folder)*"""
     res, res_main = checkup_all(orig, custom)
-    print("Scan result")
+    print("Scan result:")
     print()
 
     found = 0

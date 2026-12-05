@@ -29,7 +29,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE."""
 import json, os
 __author__  = "IgorNk500"
-__version__ = "1.0.4"
+__version__ = "1.1.0"
 
 DEBUG    = bool(os.getenv("DEBUG", False))
 ENCODING =   os.getenv("ENCODING", "utf-8")
@@ -38,7 +38,7 @@ ENCODING =   os.getenv("ENCODING", "utf-8")
 ########## MENU ##########
 
 def menu(orig: str, custom: str, y: bool = False):
-    """Main function"""
+    """Main entry"""
 
     print(f"""
     ==========================
@@ -47,7 +47,7 @@ def menu(orig: str, custom: str, y: bool = False):
     ==========================
     """)
 
-    print()
+    print('\n')
     print(f"Original: {orig}; Custom: {custom}")
 
     if not y:
@@ -55,22 +55,27 @@ def menu(orig: str, custom: str, y: bool = False):
 
     print()
     print("SCANNING...")
-    _all, found = checkup(orig, custom)
+    print('\n')
+    print("=" * 50)
     print()
+    all, found = checkup(orig, custom)
+    print()
+    print("=" * 50)
+    print('\n')
     
     print("COMPLETE!")
     print()
-    print("=" * 50)
+    print("=" * 100)
     print("STATISTICS:")
 
     # Generate statistics
-    found_percent = found / _all * 100 if found > 0 else 0.0
+    found_percent = found / all * 100 if found > 0 else 0.0
 
-    not_found = _all - found
+    not_found = all - found
     not_found_percent = 100 - found_percent
 
     # Print statistics
-    print("    All: {}".format(_all))
+    print("    All: {}".format(all))
     print("    Found: {} (~{}%)".format(found, int(found_percent)))
     print("    Not found: {} (~{}%)".format(not_found, int(not_found_percent)))
 
